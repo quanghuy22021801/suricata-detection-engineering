@@ -1,0 +1,17 @@
+# Keep live credentials and lab artifacts out of version control
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.p12
+*.pcap
+*.pcapng
+*.evtx
+*.log
+*.sqlite*
+*.db
+*.zip
+private/
+raw/
+__pycache__/

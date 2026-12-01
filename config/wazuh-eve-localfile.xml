@@ -1,0 +1,5 @@
+<!-- Report excerpt; merge into existing ossec.conf, not a full configuration. -->
+<localfile>
+  <log_format>json</log_format>
+  <location>/var/log/suricata/eve.json</location>
+</localfile>

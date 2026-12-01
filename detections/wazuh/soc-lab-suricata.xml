@@ -1,0 +1,31 @@
+<!-- Report-transcribed child rules. Outer group consolidated for review; not a live export. -->
+<group name="soc_lab_suricata,">
+  <rule id="110100" level="6">
+    <if_group>suricata</if_group>
+    <field name="alert.signature_id">^9000010$</field>
+    <description>SOC-LAB Case 1 - SYN rate observation</description>
+    <group>soc_lab,case1,network_discovery,</group>
+  </rule>
+  <rule id="110101" level="7">
+    <if_group>suricata</if_group>
+    <field name="alert.signature_id">^9000020$</field>
+    <description>SOC-LAB Case 2 - HTTP execution marker</description>
+    <group>soc_lab,case2,http_marker,</group>
+  </rule>
+  <rule id="110102" level="6">
+    <if_group>suricata</if_group>
+    <field name="alert.signature_id">^9000030$</field>
+    <description>SOC-LAB Case 3 - SSH connection rate observation</description>
+    <group>soc_lab,case3,ssh_network,</group>
+  </rule>
+  <rule id="110103" level="7">
+    <if_group>suricata</if_group>
+    <field name="alert.signature_id">^9000040$</field>
+    <description>SOC-LAB Case 4 - HTTP beacon marker</description>
+  </rule>
+  <rule id="110104" level="7">
+    <if_group>suricata</if_group>
+    <field name="alert.signature_id">^9000041$</field>
+    <description>SOC-LAB Case 4 - HTTP upload marker</description>
+  </rule>
+</group>

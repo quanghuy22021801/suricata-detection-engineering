@@ -1,0 +1,32 @@
+# Report excerpt only; merge selectively, not a complete configuration.
+vars:
+  address-groups:
+    HOME_NET: "[172.16.50.20,172.16.50.30]"
+    EXTERNAL_NET: "!$HOME_NET"
+af-packet:
+  - interface: ens38
+    threads: 1
+    defrag: no
+    cluster-type: cluster_flow
+    cluster-id: 98
+    copy-mode: tap
+    copy-iface: ens39
+    buffer-size: 64535
+    use-mmap: yes
+  - interface: ens39
+    threads: 1
+    defrag: no
+    cluster-type: cluster_flow
+    cluster-id: 97
+    copy-mode: tap
+    copy-iface: ens38
+    buffer-size: 64535
+    use-mmap: yes
+stream:
+  inline: auto
+outputs:
+  - eve-log:
+      enabled: yes
+      filetype: regular
+      filename: eve.json
+      types: [alert, http, dns, tls, ssh, flow, stats]

@@ -1,0 +1,7 @@
+# Report-transcribed rules; isolated lab only. Not a full deployed ruleset.
+alert icmp 172.16.50.40 any -> $HOME_NET any (msg:"CUSTOM SOC-LAB ICMP Attacker-to-Victim"; sid:9000001; rev:1;)
+alert tcp 172.16.50.40 any -> $HOME_NET any (msg:"SOC-LAB SYN rate observation"; flags:S; flow:stateless; threshold:type both, track by_src, count 10, seconds 10; sid:9000010; rev:1;)
+alert tcp 172.16.50.40 any -> 172.16.50.20 8080 (msg:"SOC-LAB web execution marker TCP fallback"; content:"/soc-lab/exec"; sid:9000020; rev:3;)
+alert tcp 172.16.50.40 any -> $HOME_NET 22 (msg:"SOC-LAB SSH connection rate - not login failures"; flags:S; flow:stateless; threshold:type both, track by_src, count 3, seconds 60; sid:9000030; rev:1;)
+alert tcp 172.16.50.20 any -> 172.16.50.40 8081 (msg:"SOC-LAB HTTP beacon marker TCP fallback"; content:"GET /soc-lab/beacon"; sid:9000040; rev:2;)
+alert tcp 172.16.50.20 any -> 172.16.50.40 8081 (msg:"SOC-LAB HTTP upload marker TCP fallback"; content:"POST /soc-lab/upload"; sid:9000041; rev:2;)
